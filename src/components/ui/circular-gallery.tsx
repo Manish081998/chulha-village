@@ -33,6 +33,10 @@ const REFERENCE_CONTAINER_WIDTH = 1100;
 const MIN_SCALE = 0.45;
 // Degrees of rotation per pixel of wheel delta.
 const WHEEL_SENSITIVITY = 0.15;
+// Degrees of rotation per pixel of touch/mouse drag — touch gestures cover
+// less distance than a wheel scroll, so this is tuned higher than
+// WHEEL_SENSITIVITY to make a single swipe advance the ring meaningfully.
+const DRAG_SENSITIVITY = 0.3;
 
 const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
   ({ items, className, radius = 600, autoRotateSpeed = 0.02, ...props }, ref) => {
@@ -43,6 +47,9 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const animationFrameRef = useRef<number | null>(null);
     const containerRef = useRef<HTMLDivElement | null>(null);
     const isHoveringRef = useRef(false);
+    const isDraggingRef = useRef(false);
+    const lastPointerXRef = useRef(0);
+    const [isDragging, setIsDragging] = useState(false);
 
     // Track container width so the ring radius and card size shrink
     // proportionally on narrow viewports instead of overflowing.
@@ -124,6 +131,31 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const cardWidth = BASE_CARD_WIDTH * scale;
     const cardHeight = BASE_CARD_HEIGHT * scale;
 
+    // Pointer-drag rotation — the wheel listener above only ever fires for
+    // mouse/trackpad scroll, so touchscreens had no way to advance the ring
+    // beyond auto-rotate. This covers touch and mouse drag alike.
+    const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+      isDraggingRef.current = true;
+      setIsDragging(true);
+      setIsScrolling(true);
+      lastPointerXRef.current = event.clientX;
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
+
+    const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+      if (!isDraggingRef.current) return;
+      const delta = event.clientX - lastPointerXRef.current;
+      lastPointerXRef.current = event.clientX;
+      setRotation((prev) => prev + delta * DRAG_SENSITIVITY);
+    };
+
+    const endDrag = () => {
+      if (!isDraggingRef.current) return;
+      isDraggingRef.current = false;
+      setIsDragging(false);
+      scrollTimeoutRef.current = setTimeout(() => setIsScrolling(false), 150);
+    };
+
     return (
       <div
         ref={(node) => {
@@ -132,11 +164,20 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           else if (ref) ref.current = node;
         }}
         role="region"
-        aria-label="Circular 3D Gallery"
-        className={cn("relative w-full h-full flex items-center justify-center", className)}
-        style={{ perspective: "2000px" }}
+        aria-label="Circular 3D Gallery. Swipe or drag to rotate."
+        className={cn(
+          "relative w-full h-full flex items-center justify-center select-none",
+          isDragging ? "cursor-grabbing" : "cursor-grab",
+          className,
+        )}
+        style={{ perspective: "2000px", touchAction: "pan-y" }}
         onMouseEnter={() => { isHoveringRef.current = true; }}
         onMouseLeave={() => { isHoveringRef.current = false; }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={endDrag}
         {...props}
       >
         <div

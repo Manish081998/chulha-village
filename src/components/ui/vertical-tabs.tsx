@@ -97,7 +97,7 @@ export function VerticalTabs({
                     : "text-muted-foreground/60 hover:text-foreground"
                 )}
               >
-                <div className="absolute left-[-16px] md:left-[-24px] top-0 bottom-0 w-[2px] bg-muted">
+                <div className="absolute left-[-12px] sm:left-[-16px] md:left-[-24px] top-0 bottom-0 w-[2px] bg-muted">
                   {isActive && (
                     <motion.div
                       key={`progress-${index}-${isPaused}`}
@@ -184,7 +184,7 @@ export function VerticalTabs({
                   e.stopPropagation();
                   handlePrev();
                 }}
-                className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/80 backdrop-blur-md border border-border/50 flex items-center justify-center text-foreground hover:bg-background transition-all active:scale-90"
+                className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-background/80 backdrop-blur-md border border-border/50 flex items-center justify-center text-foreground hover:bg-background transition-all active:scale-90"
                 aria-label="Previous"
               >
                 <ChevronLeft className="size-5" />
@@ -194,7 +194,7 @@ export function VerticalTabs({
                   e.stopPropagation();
                   handleNext();
                 }}
-                className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/80 backdrop-blur-md border border-border/50 flex items-center justify-center text-foreground hover:bg-background transition-all active:scale-90"
+                className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-background/80 backdrop-blur-md border border-border/50 flex items-center justify-center text-foreground hover:bg-background transition-all active:scale-90"
                 aria-label="Next"
               >
                 <ChevronRight className="size-5" />

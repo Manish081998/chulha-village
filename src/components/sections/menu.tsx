@@ -58,29 +58,35 @@ export function Menu() {
             <h3 className="font-heading text-xl font-semibold text-foreground">
               Chef&apos;s Picks
             </h3>
-            <div className="mt-5 flex gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {chefsPicks.map((pick, index) => (
-                <FadeUp
-                  key={pick.name}
-                  delay={staggerDelay(index)}
-                  className="w-64 shrink-0"
-                >
-                  <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-warm-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-warm-lg">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-accent">
-                      {pick.category}
-                    </span>
-                    <h4 className="mt-1.5 font-heading text-base font-semibold text-foreground">
-                      {pick.name}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                      {pick.description}
-                    </p>
-                    <p className="mt-3 font-heading text-sm font-semibold text-primary">
-                      {pick.price}
-                    </p>
-                  </div>
-                </FadeUp>
-              ))}
+            <div className="relative">
+              <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {chefsPicks.map((pick, index) => (
+                  <FadeUp
+                    key={pick.name}
+                    delay={staggerDelay(index)}
+                    className="w-64 shrink-0 snap-start"
+                  >
+                    <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-warm-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-warm-lg active:scale-[0.98]">
+                      <span className="text-xs font-semibold uppercase tracking-wide text-accent">
+                        {pick.category}
+                      </span>
+                      <h4 className="mt-1.5 font-heading text-base font-semibold text-foreground">
+                        {pick.name}
+                      </h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                        {pick.description}
+                      </p>
+                      <p className="mt-3 font-heading text-sm font-semibold text-primary">
+                        {pick.price}
+                      </p>
+                    </div>
+                  </FadeUp>
+                ))}
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface to-transparent sm:hidden"
+              />
             </div>
           </div>
         </FadeUp>
@@ -101,7 +107,7 @@ export function Menu() {
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {activeCategory.items.map((item, index) => (
                 <FadeUp key={`${activeCategory.id}-${item.name}`} delay={staggerDelay(index)}>
-                  <div className="flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-warm-sm">
+                  <div className="flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-warm-sm active:scale-[0.99]">
                     <div className="flex items-start gap-3">
                       {item.veg ? (
                         <Leaf

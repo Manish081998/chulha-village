@@ -71,7 +71,7 @@ export function TiltCard({
           : undefined
       }
       whileHover={tiltEnabled ? { scale: hoverScale } : undefined}
-      whileTap={tiltEnabled ? { scale: hoverScale - 0.03 } : undefined}
+      whileTap={{ scale: hoverScale - 0.03 }}
       className={className}
     >
       {children}
