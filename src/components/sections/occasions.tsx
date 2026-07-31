@@ -53,7 +53,7 @@ export function Occasions() {
             )}`;
             return (
               <FadeUp key={occasion.title} delay={index * 0.08}>
-                <div className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 shadow-warm-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-warm-lg">
+                <div className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 shadow-warm-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-warm-lg active:scale-[0.99]">
                   <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-accent/15 group-hover:text-accent">
                     <occasion.icon className="size-6" aria-hidden="true" />
                   </div>

@@ -88,7 +88,7 @@ export function Visit() {
 
           <FadeUp delay={0.08} className="lg:col-span-2">
             <motion.div style={{ y: infoY }} className="flex h-full flex-col gap-6">
-              <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm">
+              <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm active:scale-[0.99]">
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div>
@@ -113,7 +113,7 @@ export function Visit() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm">
+              <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm active:scale-[0.99]">
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div className="w-full">
@@ -136,7 +136,7 @@ export function Visit() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm">
+              <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm active:scale-[0.99]">
                 <div className="flex items-start gap-3">
                   <Car className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div>
@@ -150,7 +150,7 @@ export function Visit() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-2xl border border-accent/40 bg-accent/10 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm">
+              <div className="flex items-start gap-3 rounded-2xl border border-accent/40 bg-accent/10 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-warm-sm active:scale-[0.99]">
                 <Sparkles className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
                 <div>
                   <p className="font-heading text-base font-semibold text-foreground">

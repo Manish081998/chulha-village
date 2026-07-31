@@ -16,6 +16,9 @@ export function Gallery() {
             <h2 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               A peek into the gaon.
             </h2>
+            <p className="mt-2 text-xs text-muted-foreground sm:hidden">
+              Swipe to look around
+            </p>
           </div>
         </FadeUp>
       </div>
