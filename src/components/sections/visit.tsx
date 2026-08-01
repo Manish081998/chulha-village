@@ -39,7 +39,7 @@ export function Visit() {
   const infoY = useTransform(scrollYProgress, [0, 1], reducedMotion ? [0, 0] : [-12, 12]);
 
   return (
-    <section id="visit" className="bg-background py-20 sm:py-28">
+    <section id="visit" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="max-w-2xl">

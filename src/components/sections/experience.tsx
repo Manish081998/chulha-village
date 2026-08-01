@@ -50,7 +50,7 @@ const AMBIENCE_ITEMS = [
 
 export function Experience() {
   return (
-    <section id="experience" className="bg-background py-20 sm:py-28">
+    <section id="experience" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="max-w-2xl">

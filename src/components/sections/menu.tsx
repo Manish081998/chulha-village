@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Download, Leaf, Drumstick } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VerticalTabs } from "@/components/ui/vertical-tabs";
+import { ScrollCarousel } from "@/components/ui/scroll-carousel";
 import { FadeUp } from "@/components/motion/fade-up";
 import { menuCategories, chefsPicks } from "@/lib/menu-data";
 import { siteConfig } from "@/lib/site-config";
@@ -21,7 +22,7 @@ export function Menu() {
     menuCategories[0];
 
   return (
-    <section id="menu" className="bg-surface py-20 sm:py-28">
+    <section id="menu" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -58,15 +59,24 @@ export function Menu() {
             <h3 className="font-heading text-xl font-semibold text-foreground">
               Chef&apos;s Picks
             </h3>
-            <div className="relative">
-              <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {chefsPicks.map((pick, index) => (
-                  <FadeUp
-                    key={pick.name}
-                    delay={staggerDelay(index)}
-                    className="w-64 shrink-0 snap-start"
-                  >
-                    <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-warm-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-warm-lg active:scale-[0.98]">
+            <ScrollCarousel className="mt-5">
+              {chefsPicks.map((pick, index) => (
+                <FadeUp
+                  key={pick.name}
+                  delay={staggerDelay(index)}
+                  className="w-72 shrink-0 snap-start"
+                >
+                  <div className="h-full overflow-hidden rounded-2xl border border-border bg-card shadow-warm-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-warm-lg active:scale-[0.98]">
+                    <div className="aspect-4/3 overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={pick.image}
+                        alt={pick.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                      />
+                    </div>
+                    <div className="p-5">
                       <span className="text-xs font-semibold uppercase tracking-wide text-accent">
                         {pick.category}
                       </span>
@@ -80,14 +90,10 @@ export function Menu() {
                         {pick.price}
                       </p>
                     </div>
-                  </FadeUp>
-                ))}
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface to-transparent sm:hidden"
-              />
-            </div>
+                  </div>
+                </FadeUp>
+              ))}
+            </ScrollCarousel>
           </div>
         </FadeUp>
 
