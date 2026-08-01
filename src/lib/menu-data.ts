@@ -221,6 +221,8 @@ export interface ChefPick {
   category: string;
   description: string;
   price: "[PRICE]";
+  image: string;
+  imageAlt: string;
 }
 
 export const chefsPicks: ChefPick[] = [
@@ -229,35 +231,48 @@ export const chefsPicks: ChefPick[] = [
     category: "Biryani & Main Course",
     description: "Our signature dum biryani, sealed and slow-cooked over embers.",
     price: "[PRICE]",
+    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=1200",
+    imageAlt: "Fragrant dum biryani served in copper handis",
   },
   {
     name: "Dal Chulha Village",
     category: "North Indian",
     description: "Smoked black lentils, finished chulha-style with ghee.",
     price: "[PRICE]",
+    image: "https://images.unsplash.com/photo-1567337710282-00832b415979?q=80&w=1200",
+    imageAlt: "Dal served with roti on a traditional thali",
   },
   {
     name: "Kolhapuri Chicken Rassa",
     category: "Maharashtrian",
     description: "Fiery, coconut-based Kolhapuri curry — a house favourite.",
     price: "[PRICE]",
+    image: "https://images.unsplash.com/photo-1606471191009-63994c53433b?q=80&w=1200",
+    imageAlt: "Fiery Kolhapuri-style curry garnished with cream",
   },
   {
     name: "Village Style Chilli Paneer",
     category: "Chinese",
     description: "Smoky, crisp paneer in a bold chilli-garlic glaze.",
     price: "[PRICE]",
+    image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=1200",
+    imageAlt: "Char-grilled chilli paneer skewers",
   },
   {
     name: "Dal Baati Churma",
     category: "Main Course",
     description: "Baked wheat dumplings with dal and sweet churma.",
     price: "[PRICE]",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg",
+    imageAlt: "Baked wheat baati served with dal and churma",
   },
   {
     name: "Malpua with Rabri",
     category: "Desserts",
     description: "Sweet pancakes with thickened saffron milk, served warm.",
     price: "[PRICE]",
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Rabri_Malpua.jpg",
+    imageAlt: "Malpua sweet pancakes garnished with nuts",
   },
 ];

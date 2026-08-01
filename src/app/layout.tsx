@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import { SignatureStamp } from "@/components/signature-stamp";
+import KineticGrid from "@/components/ui/kinetic-grid";
 
 const fraunces = Fraunces({
   variable: "--font-display",
@@ -143,13 +144,17 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground pb-16 md:pb-0">
         <RestaurantJsonLd />
         <Script
           id="creator-jsonld"
           type="application/ld+json"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(CREATOR_JSON_LD) }}
+        />
+        <KineticGrid
+          globalColor="warm"
+          className="fixed inset-0 -z-10 min-h-0 pointer-events-none"
         />
         <div className="grain-overlay" aria-hidden="true" />
         <Header />

@@ -16,6 +16,8 @@ interface ScrollExpandMediaProps {
   children?: ReactNode;
 }
 
+const LERP_SPEED = 0.22;
+
 export function ScrollExpandMedia({
   mediaType = "video",
   mediaSrc,
@@ -27,26 +29,46 @@ export function ScrollExpandMedia({
   textBlend,
   children,
 }: ScrollExpandMediaProps) {
+  // `scrollProgress` is what actually renders — it's lerped toward
+  // `targetProgressRef` every animation frame so the expansion reads as
+  // continuous motion instead of jumping straight to wherever the last
+  // wheel/touch event landed (mouse wheels in particular fire few,
+  // large-delta events rather than a smooth stream).
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showContent, setShowContent] = useState(false);
   const [mediaFullyExpanded, setMediaFullyExpanded] = useState(false);
-  const [touchStartY, setTouchStartY] = useState(0);
   const [isMobileState, setIsMobileState] = useState(false);
 
   const sectionRef = useRef<HTMLDivElement | null>(null);
+  const targetProgressRef = useRef(0);
+  const mediaFullyExpandedRef = useRef(false);
+  const touchStartYRef = useRef(0);
+  const rafRef = useRef(0);
 
   useEffect(() => {
+    mediaFullyExpandedRef.current = mediaFullyExpanded;
+  }, [mediaFullyExpanded]);
+
+  // Listeners are attached once and read/write refs instead of state, so a
+  // mid-gesture render never causes them to be torn down and re-added —
+  // that churn was dropping wheel events and made the expansion feel choppy.
+  useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
-      if (mediaFullyExpanded && e.deltaY < 0 && window.scrollY <= 5) {
+      if (mediaFullyExpandedRef.current && e.deltaY < 0 && window.scrollY <= 5) {
+        mediaFullyExpandedRef.current = false;
         setMediaFullyExpanded(false);
         e.preventDefault();
-      } else if (!mediaFullyExpanded) {
+      } else if (!mediaFullyExpandedRef.current) {
         e.preventDefault();
         const scrollDelta = e.deltaY * 0.0009;
-        const newProgress = Math.min(Math.max(scrollProgress + scrollDelta, 0), 1);
-        setScrollProgress(newProgress);
+        const newProgress = Math.min(
+          Math.max(targetProgressRef.current + scrollDelta, 0),
+          1,
+        );
+        targetProgressRef.current = newProgress;
 
         if (newProgress >= 1) {
+          mediaFullyExpandedRef.current = true;
           setMediaFullyExpanded(true);
           setShowContent(true);
         } else if (newProgress < 0.75) {
@@ -56,44 +78,53 @@ export function ScrollExpandMedia({
     };
 
     const handleTouchStart = (e: TouchEvent) => {
-      setTouchStartY(e.touches[0]!.clientY);
+      touchStartYRef.current = e.touches[0]?.clientY ?? 0;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      if (!touchStartY) return;
+      if (!touchStartYRef.current) return;
 
-      const touchY = e.touches[0]!.clientY;
-      const deltaY = touchStartY - touchY;
+      const touchY = e.touches[0]?.clientY ?? touchStartYRef.current;
+      const deltaY = touchStartYRef.current - touchY;
 
-      if (mediaFullyExpanded && deltaY < -20 && window.scrollY <= 5) {
+      if (
+        mediaFullyExpandedRef.current &&
+        deltaY < -20 &&
+        window.scrollY <= 5
+      ) {
+        mediaFullyExpandedRef.current = false;
         setMediaFullyExpanded(false);
         e.preventDefault();
-      } else if (!mediaFullyExpanded) {
+      } else if (!mediaFullyExpandedRef.current) {
         e.preventDefault();
         // Higher sensitivity for scrolling back so mobile users can reverse
         // the expansion as easily as they triggered it.
         const scrollFactor = deltaY < 0 ? 0.008 : 0.005;
         const scrollDelta = deltaY * scrollFactor;
-        const newProgress = Math.min(Math.max(scrollProgress + scrollDelta, 0), 1);
-        setScrollProgress(newProgress);
+        const newProgress = Math.min(
+          Math.max(targetProgressRef.current + scrollDelta, 0),
+          1,
+        );
+        targetProgressRef.current = newProgress;
 
         if (newProgress >= 1) {
+          mediaFullyExpandedRef.current = true;
           setMediaFullyExpanded(true);
           setShowContent(true);
         } else if (newProgress < 0.75) {
           setShowContent(false);
         }
 
-        setTouchStartY(touchY);
+        touchStartYRef.current = touchY;
       }
     };
 
     const handleTouchEnd = () => {
-      setTouchStartY(0);
+      touchStartYRef.current = 0;
     };
 
     const handleScroll = () => {
-      if (!mediaFullyExpanded) {
+      if (!mediaFullyExpandedRef.current) {
         window.scrollTo(0, 0);
       }
     };
@@ -111,7 +142,20 @@ export function ScrollExpandMedia({
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [scrollProgress, mediaFullyExpanded, touchStartY]);
+  }, []);
+
+  useEffect(() => {
+    const tick = () => {
+      setScrollProgress((prev) => {
+        const target = targetProgressRef.current;
+        if (Math.abs(target - prev) < 0.0008) return target;
+        return prev + (target - prev) * LERP_SPEED;
+      });
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
 
   useEffect(() => {
     const checkIfMobile = () => setIsMobileState(window.innerWidth < 768);
