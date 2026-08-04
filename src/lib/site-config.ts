@@ -63,6 +63,7 @@ export const siteConfig = {
 
   // Hand-picked testimonials copied from the Google Business profile.
   // Not live-fetched — update by hand when you want to feature a new one.
+  // Not live-fetched — update by hand when you want to feature a new one.
   testimonials: [
     {
       name: "Vishal Nair",
