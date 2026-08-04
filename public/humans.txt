@@ -1,0 +1,13 @@
+/* TEAM */
+Developer: Manish Gupta
+Contact: via GitHub — https://github.com/ManishVlogs
+GitHub: https://github.com/ManishVlogs
+LinkedIn: https://www.linkedin.com/in/manish-gupta-2579071b8
+Instagram: https://instagram.com/dgodofmind
+Location: Thane, Maharashtra, India
+
+/* SITE */
+Last update: 2026-07-31
+Language: English
+Doctype: HTML5
+Components: Next.js, TypeScript, Tailwind CSS, Framer Motion
