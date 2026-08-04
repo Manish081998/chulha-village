@@ -6,7 +6,7 @@ import { galleryItems } from "@/lib/gallery-data";
 
 export function Gallery() {
   return (
-    <section id="gallery" className="py-20 sm:py-28">
+    <section id="gallery" className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="max-w-2xl">

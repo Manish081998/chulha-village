@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Leaf, Drumstick } from "lucide-react";
+import { Download, Leaf, Drumstick, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VerticalTabs } from "@/components/ui/vertical-tabs";
 import { ScrollCarousel } from "@/components/ui/scroll-carousel";
@@ -22,7 +22,7 @@ export function Menu() {
     menuCategories[0];
 
   return (
-    <section id="menu" className="py-20 sm:py-28">
+    <section id="menu" className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -38,18 +38,37 @@ export function Menu() {
                 cooked the chulha way.
               </p>
             </div>
-            <Button
-              render={<a href={siteConfig.menuPdfHref} download />}
-              nativeButton={false}
-              variant="outline"
-              className="w-fit gap-2 border-primary text-primary hover:bg-primary/10"
-            >
-              <Download
-                className="size-4 transition-transform duration-300 group-hover/button:translate-y-0.5"
-                aria-hidden="true"
-              />
-              Download Full Menu (PDF)
-            </Button>
+            <div className="flex w-fit flex-wrap gap-3">
+              <Button
+                render={
+                  <a
+                    href={siteConfig.menuOnlineHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+                nativeButton={false}
+                className="gap-2"
+              >
+                <ExternalLink
+                  className="size-4 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+                Order / View Menu Online
+              </Button>
+              <Button
+                render={<a href={siteConfig.menuPdfHref} download />}
+                nativeButton={false}
+                variant="outline"
+                className="gap-2 border-primary text-primary hover:bg-primary/10"
+              >
+                <Download
+                  className="size-4 transition-transform duration-300 group-hover/button:translate-y-0.5"
+                  aria-hidden="true"
+                />
+                Download PDF
+              </Button>
+            </div>
           </div>
         </FadeUp>
 

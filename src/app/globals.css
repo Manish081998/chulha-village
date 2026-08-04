@@ -74,11 +74,12 @@
   --surface: #1c1611;
   --surface-foreground: #f3e8d8;
 
-  /* Elevated surface — one step lighter than the page background, the only
-     thing that gives cards depth now that sections no longer alternate. */
-  --card: #271e17;
+  /* Elevated surface — one step lighter than the page background, lifted
+     enough (~1.35:1 vs background) to read without relying entirely on
+     box-shadow for depth. */
+  --card: #2e241a;
   --card-foreground: #f3e8d8;
-  --popover: #241c15;
+  --popover: #2a2119;
   --popover-foreground: #f3e8d8;
 
   /* Terracotta / burnt clay, brightened for the darker backdrop —
@@ -86,7 +87,9 @@
   --primary: #e2814a;
   --primary-foreground: #1c0f04;
 
-  --secondary: #3d2e21;
+  /* Lifted from a near-invisible ~1.1:1 vs background so secondary
+     surfaces/buttons read as distinct without needing an outline. */
+  --secondary: #4a3826;
   --secondary-foreground: #f3e8d8;
 
   --muted: #2a2018;
@@ -97,8 +100,10 @@
   --accent-foreground: #241505;
 
   --destructive: #e0654a;
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
+  /* Warm-tinted rather than neutral white, so hairlines pick up the same
+     lantern warmth as the rest of the palette. */
+  --border: rgba(234, 165, 63, 0.12);
+  --input: rgba(234, 165, 63, 0.16);
   --ring: #eaa53f;
 
   --chart-1: #e2814a;
@@ -115,7 +120,7 @@
   --sidebar-primary-foreground: #1c0f04;
   --sidebar-accent: #eaa53f;
   --sidebar-accent-foreground: #241505;
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: rgba(234, 165, 63, 0.12);
   --sidebar-ring: #eaa53f;
 }
 

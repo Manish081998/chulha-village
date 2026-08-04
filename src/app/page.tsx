@@ -4,6 +4,7 @@ import { Menu } from "@/components/sections/menu";
 import { Gallery } from "@/components/sections/gallery";
 import { Occasions } from "@/components/sections/occasions";
 import { Visit } from "@/components/sections/visit";
+import { ReservationPlatforms } from "@/components/sections/reservation-platforms";
 import { Reviews } from "@/components/sections/reviews";
 import { ReserveCta } from "@/components/sections/reserve-cta";
 
@@ -23,6 +24,7 @@ export default function Home() {
         <Gallery />
         <Occasions />
         <Visit />
+        <ReservationPlatforms />
         <Reviews />
         <ReserveCta />
       </ScrollExpandMedia>
